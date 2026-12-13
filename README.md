@@ -1,7 +1,11 @@
 # Token Launch Radar
 
+![make.fun](https://make.fun/badge/token-radar-01.svg)
+![rank](https://make.fun/badge/token-radar-01/marrymezyb/token-launch-radar/rank.svg)
+![reward](https://make.fun/badge/token-radar-01/marrymezyb/token-launch-radar/reward.svg)
+
 A dashboard that ranks pre-token DeFi protocols by the value a future token
-could carry, built for the make.fun token-radar-01 bounty.
+could carry, built for the [make.fun token-radar-01 bounty](https://make.fun/bounty/token-radar-01).
 
 ## What it does
 
