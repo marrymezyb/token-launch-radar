@@ -1,14 +1,44 @@
-# Launch Radar — token launch radar (make.fun token-radar-01)
+# Token Launch Radar
 
-Ranks pre-token DeFi protocols from the sealed DefiLlama snapshot by implied launch value.
+A dashboard that ranks pre-token DeFi protocols by the value a future token
+could carry, built for the make.fun token-radar-01 bounty.
 
-Model (`lib/model.ts`, version `launch-radar-2`): implied = TVL x 0.32 x growth multiplier
-(7d change clamped -50%..+100%, weight 0.65) x maturity multiplier (0.6..1.0 over 3 years
-since listing). Covers the whole 40-protocol watchlist plus 200 early pre-token protocols
-below the floor. Every row carries a category-specific farm plan.
+## What it does
 
-Run: `mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input <snapshot.json>`
-Writes board.json, data.js, dashboard/, screenshots/ and dossier.json to the output dir.
-Node 22.18+, standard library only, no network. Deterministic: same input, same bytes.
+- Reads the sealed DefiLlama snapshot (758 protocols, 40 on the watchlist).
+- Scores every protocol that records no token with one shared model, then
+  ranks the whole watchlist plus the strongest early protocols below the
+  $50M floor: 226 rows in the current snapshot.
+- Shows a ranked board, a detail view per protocol, category and chain
+  filters, and a concrete farm plan on every row.
+
+## The model
+
+`implied = TVL x 0.32 x growth x maturity`
+
+- Growth: 7-day TVL change clamped to -50%..+100%, weight 0.65, so a hot
+  week lifts a protocol but never dominates its size.
+- Maturity: 0.6 rising to 1.0 over three years since DefiLlama began
+  tracking the protocol; unknown age counts as one year.
+- No protocol is special-cased. The same function scores every row, and
+  the dashboard states the constants so a reader can judge them.
+
+## Run it
+
+```
+mkdir -p out
+MAKEFUN_OUTPUT_DIR=out node main.ts --input snapshot.json
+```
+
+Node 22.18+, standard library only, no network. The run is deterministic:
+same snapshot in, same bytes out. It writes board.json, data.js, the
+dashboard, screenshots and dossier.json into the output directory.
+
+## Layout
+
+- `main.ts` — entrypoint: reads the snapshot, writes every output.
+- `lib/model.ts` — scoring, board building, farm plans, validation.
+- `dashboard/` — static page (index.html, app.css, app.js), offline.
+- `vendor/makefun-board.ts` — the kit's dossier builder, unchanged.
 
 License: MIT (see LICENSE).

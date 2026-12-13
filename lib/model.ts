@@ -275,11 +275,14 @@ function chainOf(p: SnapshotProtocol): string {
   return p.chains.length > 0 ? p.chains[0]! : 'its main chain';
 }
 
-/** How much capital one farm position needs, from the protocol's own TVL. */
+/** How much capital one farm position needs, from the protocol's own TVL. Bigger protocols
+ *  spread any future allocation over more wallets, so the qualifying position scales up. */
 function capitalFor(p: SnapshotProtocol): number {
+  if (p.tvl_usd >= 10_000_000_000) return 400;
   if (p.tvl_usd >= 5_000_000_000) return 250;
   if (p.tvl_usd >= 1_000_000_000) return 150;
   if (p.tvl_usd >= 100_000_000) return 100;
+  if (p.tvl_usd >= 50_000_000) return 75;
   return 50;
 }
 
